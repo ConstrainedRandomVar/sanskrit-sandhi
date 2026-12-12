@@ -622,6 +622,42 @@
    "b": "छाया",
    "expect": "रामश्छाया",
    "note": "visarga final: 8.3.34/8.4.40, no तुक् (unchanged)"
+  },
+  {
+   "a": "मातः",
+   "b": "मम",
+   "expect": "मातर्मम",
+   "note": "ऋ-stem vocative keeps र् (6.1.69; visarga only in pause, 8.3.15) — 2026-12-12"
+  },
+  {
+   "a": "मातः",
+   "b": "उपैति",
+   "expect": "मातरुपैति",
+   "note": "ऋ-stem vocative: र् before a vowel — 2026-12-12"
+  },
+  {
+   "a": "पितर्",
+   "b": "नमः",
+   "expect": "पितर्नमः",
+   "note": "bare र् form of the vocative — 2026-12-12"
+  },
+  {
+   "a": "दृश्",
+   "b": "अञ्चलाय",
+   "expect": "दृगञ्चलाय",
+   "note": "kvin final → velar (8.2.62 क्विन्प्रत्ययस्य कुः), then voiced — 2026-12-12"
+  },
+  {
+   "a": "दिश्",
+   "b": "परिसरे",
+   "expect": "दिक्परिसरे",
+   "note": "दिश् kvin (3.2.59) → दिक् (8.2.62) — 2026-12-12"
+  },
+  {
+   "a": "मातुः",
+   "b": "मम",
+   "expect": "मातुर्मम",
+   "note": "gen./abl. मातुः is ordinary visarga (unchanged by the vocative rule) — 2026-12-12"
   }
  ],
  "toDeva": [

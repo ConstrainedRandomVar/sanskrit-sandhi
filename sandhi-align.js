@@ -33,7 +33,9 @@ const okAt = (P, i) => i <= 0 || i >= P.length || (!COMB(P[i]) && P[i - 1] !== '
 const joinPiece = (x, P) => { const ms = clean(x).split(/[-‐]/).filter(Boolean); if (ms.length < 2) return ms[0] || '';
   // members joined; where a junction has another legitimate form (गो+आदयः → गवादयः beside the corpus's गआदयः), the one the PRINT shows wins
   const nP = P ? SS.normMap(P).n : '';
-  return ms.reduce((l, r) => { const vs = SS.sandhiJoinVariants(l, r); return (P && vs.find(v => nP.indexOf(SS.stripSandhi(SS.normMap(v).n).replace(/[ा-ौ]$/, "")) >= 0)) || vs[0]; }); };   // the final sound (or vowel length, 6.1.101) may have changed before the next word
+  // a piece that OPENS with a vowel shows that vowel fused into the word before (स्वय|मलघु…, पयोधे|रन्तस्…), so it is looked for without it too (2026-12-12)
+  const inP = k => nP.indexOf(k) >= 0 || (VOW0.test(k) && k.length > 3 && nP.indexOf(k.slice(1)) >= 0);
+  return ms.reduce((l, r) => { const vs = SS.sandhiJoinVariants(l, r); return (P && vs.find(v => inP(SS.stripSandhi(SS.normMap(v).n).replace(/[ा-ौ]$/, "")))) || vs[0]; }); };   // the final sound (or vowel length, 6.1.101) may have changed before the next word
 const cpre = (x, y) => { let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++; return i; };
 const csuf = (x, y, cap) => { let c = 0; while (c < x.length && c < y.length && c < cap && x[x.length - 1 - c] === y[y.length - 1 - c]) c++; return c; };
 
