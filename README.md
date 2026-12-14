@@ -102,6 +102,8 @@ dot-below (`ṛ`, U+1E5B) and the ISO-15919 ring-below (`r̥`, U+0325) forms.
 - **Consonant-final external sandhi covers dental त्/द्, word-final न्, and word-final क्/ट्/प्.** Word-final क्/ट्/प् voice/assimilate before voiced sounds and vowels, and correctly stay before voiceless/sibilants (`samyak ca`→`samyak ca`). **Word-final ङ्/ण् are not extended the `न्`-style sibilant insertion** (8.3.7 is specific to `न्`): before a c/t/ṭ-class stop they abut (`प्राङ् च`→`प्राङ्च`, `षण् च`→`षण्च`) rather than taking `ंश्/ंस्/ंष्`. This is a narrow, low-impact case — word-final ङ्/ण् occur in only a tiny closed set of words (`प्राङ्`, `प्रत्यङ्`, `उदङ्`, `सम्यङ्`, `षण्`…), abut is often the linguistically correct output for them anyway, and the one place ṅ/ṇ visibly change — **doubling before a vowel** (`pratyaṅ ātmā`→`pratyaṅṅātmā`) — **is** handled (8.3.32 applies to `न्/ङ्/ण्`).
 - **ayādi (e/o + non-a vowel)** is emitted only in the elided `a`+V form (`te iti`→`त इति`), not the retained-semivowel `अय्/अव्` form — the corpus uses the elided form ~50:1 (`तएव` 864 vs `तयेव` 16). (āvādi ai/au **is** fully handled — both semivowel and elided.)
 - **Leading short अ** is left-edge-expanded (अ→ā, savarṇa-dīrgha) in the multi-word phrase path always, and for a **single-word** query only when the stem is ≥5 chars (`avidyā`→ finds `svāvidyā`). Shorter अ-words (`अ`, `अत्र`, `अर्थ`…) are **not** expanded — the `ा`-form floods the index (`ार्थ` alone hits ~3000, many false like `पात्र` for `atra`). The ≥5 cutoff cleanly separates specific stems from floods.
+- **Class nasal for a final म् (8.4.58/8.4.59 `वा पदान्तस्य`):** before a stop, a word-final `म्` may be written as the nasal of that stop's class instead of anusvāra (`अहम् + कारः` → `अहङ्कारः` as well as `अहंकारः`; `त्वम् + च` → `त्वञ्च`); `sandhiJoinVariants` emits both forms.
+- **Visarga dropped before a sibilant + hard consonant (vārttika on 8.3.36 `खर्परे शरि वा विसर्गलोपो वक्तव्यः`):** `अन्तः + स्था` → `अन्तस्था` beside `अन्तःस्था`; a र्-final left word counts as visarga there (8.3.15).
 
 ## sandhi-align.js
 
@@ -117,7 +119,7 @@ SA.memberSpans('प्राणदेवता', ['प्राण-देवत�
 The पद must rejoin by sandhi to exactly the printed word; pieces are then found by position, never by searching their letters, so
 short and repeated words are placed as surely as long ones. An akṣara is never split: a merged vowel's akṣara goes with the quote; otherwise
 an akṣara belongs to the word whose vowel it carries; an avagraha goes with the word whose अ it stands for. If the pieces do not line up
-with the print (a misprint or a bad split), the result is `null`: mark nothing rather than guess. Member-level runs (a quote of one member of a
+with the print (a misprint or a bad split), the result is `null`: mark nothing rather than guess. One edition spelling is accepted before giving up: a print that writes a doubled consonant once (`तत्वमसीति` for `तत्त्वम् असि इति`, `तृप्यनेवं` for the 8.3.32 `तृप्यन्नेवं`) is aligned through the doubled form, and positions are mapped back to the print. Member-level runs (a quote of one member of a
 compound piece) follow the same akṣara rules at the member boundary; without the 5th argument every call behaves exactly as before. Built on `sanskrit-search.js`'s sandhi
 rules, so search and pratīka cuts share one set of rules — a new sandhi rule goes into `sanskrit-search.js` and its tests.
 

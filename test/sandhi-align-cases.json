@@ -825,5 +825,66 @@
   "b": 1,
   "want": "दृ[गञ्चलाय]",
   "why": "bare noun दृश् → दृग् (8.2.62) is a variant, chosen because the print shows it (2026-12-13)"
+ },
+ {
+  "P": "तत्वमसीति",
+  "pieces": [
+   "तत्",
+   "त्वम्",
+   "असि",
+   "इति"
+  ],
+  "a": 1,
+  "b": 1,
+  "want": "त[त्वम]सीति",
+  "why": "edition orthography: the print writes the doubled त् once (तत्व for तत्त्व) — the पद still lines up"
+ },
+ {
+  "P": "तत्वमसीति",
+  "pieces": [
+   "तत्",
+   "त्वम्",
+   "असि",
+   "इति"
+  ],
+  "a": 0,
+  "b": 2,
+  "want": "[तत्वमसी]ति",
+  "why": "edition orthography: a run across the single-written double consonant"
+ },
+ {
+  "P": "तत्त्वमसीति",
+  "pieces": [
+   "तत्",
+   "त्वम्",
+   "असि",
+   "इति"
+  ],
+  "a": 1,
+  "b": 1,
+  "want": "त[त्त्वम]सीति",
+  "why": "the doubled print is unchanged by the edition-orthography fallback"
+ },
+ {
+  "P": "अहङ्कारः",
+  "pieces": [
+   "अहम्",
+   "कारः"
+  ],
+  "a": 1,
+  "b": 1,
+  "want": "अह[ङ्कारः]",
+  "why": "8.4.59 वा पदान्तस्य: the पद-final म् printed as the class nasal before क"
+ },
+ {
+  "P": "अन्तस्था",
+  "pieces": [
+   "अन्तर्",
+   "स्था"
+  ],
+  "a": 1,
+  "b": 1,
+  "want": "अन्त[स्था]",
+  "why": "vārttika on 8.3.36 खर्परे शरि वा विसर्गलोपः: the visarga dropped before स्थ"
  }
 ]

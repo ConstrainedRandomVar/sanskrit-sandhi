@@ -83,6 +83,13 @@ function prepare(P, pieces) {
   let choice = [], r = rejoin(pc, choice), map = align(P, r.S);
   for (let k = 1; !map && k < pc.length; k++) { const n = SS.sandhiJoinVariants(pc[k - 1], pc[k]).length;
     for (let v = 1; !map && v < n; v++) { const ch = []; ch[k] = v; const r2 = rejoin(pc, ch), m2 = align(P, r2.S); if (m2) { r = r2; map = m2; } } }
+  // EDITION ORTHOGRAPHY (2026-12-14): a print that writes a doubled consonant ONCE — «तत्वमसीति» for तत् त्वम् असि इति (VC ṭīkā throughout:
+  // तत्वदर्शिभिः, सत्व). Not a sandhi rule: an old-print spelling. Only when the print itself has the single letter there and nothing else
+  // lines up; the पद is never changed (#10b). S's doubled consonant C्C is read as C, and every S index maps through that.
+  if (!map) { const f = [], S = r.S; let S1 = '';
+    for (let j = 0; j < S.length; j++) { f[j] = S1.length; if (/[क-ह]/.test(S[j]) && S[j + 1] === '्' && S[j + 2] === S[j] && !P.includes(S.slice(j, j + 3))) { f[j + 1] = S1.length; j++; continue; } S1 += S[j]; }
+    f[S.length] = S1.length;
+    if (S1 !== S) { const m1 = align(P, S1); if (m1) map = f.map(q => m1[q]); } }
   return map ? { P, pc, S: r.S, jn: r.jn, map } : null;
 }
 function cut(x, a, b) {
