@@ -90,6 +90,13 @@ function prepare(P, pieces) {
     for (let j = 0; j < S.length; j++) { f[j] = S1.length; if (/[क-ह]/.test(S[j]) && S[j + 1] === '्' && S[j + 2] === S[j] && !P.includes(S.slice(j, j + 3))) { f[j + 1] = S1.length; j++; continue; } S1 += S[j]; }
     f[S.length] = S1.length;
     if (S1 !== S) { const m1 = align(P, S1); if (m1) map = f.map(q => m1[q]); } }
+  // SEVERAL junctions in their other legitimate form at once (2026-12-25): the loop above changes ONE junction; RH 18 «गदितस्सत्यस्स» =
+  // गदितः सत्यः सः needs the doubled-sibilant form (8.3.34 विसर्जनीयस्य सः, optional by 8.3.36 वा शरि) at two junctions together. Bounded
+  // (≤ 64 combinations) and tried only after every path above failed, so a word that aligned before is cut exactly as before.
+  if (!map && pc.length > 2) { const ns = [1]; let tot = 1; for (let k = 1; k < pc.length; k++) { ns[k] = SS.sandhiJoinVariants(pc[k - 1], pc[k]).length || 1; tot *= ns[k]; }
+    for (let c = 1; !map && tot <= 64 && c < tot; c++) { const ch = []; let q = c, alt = 0; for (let k = 1; k < pc.length; k++) { ch[k] = q % ns[k]; q = Math.floor(q / ns[k]); if (ch[k]) alt++; }
+      if (alt < 2) continue;   // one alternate junction = the loop above
+      const r2 = rejoin(pc, ch), m2 = align(P, r2.S); if (m2) { r = r2; map = m2; } } }
   return map ? { P, pc, S: r.S, jn: r.jn, map } : null;
 }
 function cut(x, a, b) {

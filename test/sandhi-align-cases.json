@@ -886,5 +886,41 @@
   "b": 1,
   "want": "अन्त[स्था]",
   "why": "vārttika on 8.3.36 खर्परे शरि वा विसर्गलोपः: the visarga dropped before स्थ"
+ },
+ {
+  "P": "गदितस्सत्यस्स",
+  "pieces": [
+   "गदितः",
+   "सत्यः",
+   "सः"
+  ],
+  "a": 0,
+  "b": 0,
+  "want": "[गदित]स्सत्यस्स",
+  "why": "two junctions in the doubled-sibilant form at once (8.3.34 विसर्जनीयस्य सः, optional by 8.3.36 वा शरि) — RH 18; स्स is one akṣara and goes with the next पद"
+ },
+ {
+  "P": "गदितस्सत्यस्स",
+  "pieces": [
+   "गदितः",
+   "सत्यः",
+   "सः"
+  ],
+  "a": 1,
+  "b": 1,
+  "want": "गदित[स्सत्य]स्स",
+  "why": "two junctions in the doubled-sibilant form at once (8.3.34 विसर्जनीयस्य सः, optional by 8.3.36 वा शरि) — RH 18; स्स is one akṣara and goes with the next पद"
+ },
+ {
+  "P": "गदितस्सत्यस्स",
+  "pieces": [
+   "गदितः",
+   "सत्यः",
+   "सः"
+  ],
+  "a": 2,
+  "b": 2,
+  "want": "गदितस्सत्य[स्स]",
+  "why": "two junctions in the doubled-sibilant form at once (8.3.34 विसर्जनीयस्य सः, optional by 8.3.36 वा शरि) — RH 18; स्स is one akṣara and goes with the next पद"
  }
 ]
